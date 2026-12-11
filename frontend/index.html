@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gram Panchayat Management System – All Modules</title>
+<meta name="claude:search" content="Interactive prototype of a Gram Panchayat management system with 20 modules and role-based menus for Sarpanch, Upsarpanch, Gram Sevak, Member, Computer Operator, Water Staff, Sanitation Staff and Citizen. Switch role at the top, open modules from the sidebar, add sample entries. Looks like an admin panel.">
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--tx:#1d2733;--mu:#667085;--bd:#e1e6ee;--pr:#1e6b52;--pr2:#e3f3ec;--wa:#b54708;--wa2:#fdeccf;--er:#b42318;--er2:#fde4e1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121619;--card:#1b2126;--tx:#e8edf1;--mu:#98a2b3;--bd:#2c353d;--pr:#4cc79a;--pr2:#1d3a30;--wa:#f79009;--wa2:#3a2a10;--er:#f97066;--er2:#3b1a17}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header b{color:var(--pr)}
+select,input{padding:7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;width:100%}
+header select{width:auto}
+.app{display:flex;min-height:calc(100vh - 56px)}
+nav{width:230px;background:var(--card);border-right:1px solid var(--bd);padding:10px 6px;flex-shrink:0}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:7px 10px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on{background:var(--pr2);color:var(--pr);font-weight:600}
+main{flex:1;padding:16px;min-width:0}
+h2{margin:0;font-size:18px}.sub{color:var(--mu);margin:2px 0 12px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.role{background:var(--pr2);color:var(--pr);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+.stat b{display:block;font-size:21px}.stat span{color:var(--mu);font-size:12px}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-size:12px}
+.tag{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.ok{background:var(--pr2);color:var(--pr)}.wa{background:var(--wa2);color:var(--wa)}.er{background:var(--er2);color:var(--er)}
+.btn{background:var(--pr);color:#fff;border:0;padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin-bottom:22px}
+.bars div{flex:1;background:var(--pr);border-radius:4px 4px 0 0;position:relative}
+.bars small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;color:var(--mu);font-size:10px}
+.mr{display:block;font-size:11px;color:var(--mu);font-weight:400;line-height:1.3}.role .mr{color:inherit;opacity:.85;margin-top:3px}.mi{font-size:11px;color:var(--mu);font-weight:400}th .mr{font-weight:400}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--pr);color:#fff;padding:9px 14px;border-radius:8px;display:none}
+@media (max-width:760px){.app{flex-direction:column}nav{width:100%;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bd)}nav button{white-space:nowrap;width:auto}}
+main{--ac:#1e6b52}
+header{background:linear-gradient(90deg,#134d3a,#1e6b52);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+header b{color:#fff}header .mi{color:#d5eee3}
+nav{box-shadow:2px 0 12px rgba(0,0,0,.04)}
+nav button{display:flex;gap:10px;align-items:center;margin-bottom:2px}
+nav button i{font-style:normal;font-size:17px;width:26px;text-align:center;flex-shrink:0}
+nav button:hover{background:var(--bg)}
+.hero{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#000));color:#fff;border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:center;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.hero h2{font-size:20px}.hero .ic{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:28px;flex-shrink:0}
+.rolebar{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 14px;margin-bottom:14px;font-size:13px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.st{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.st b{font-size:22px;display:block}.st>span{color:var(--mu);font-size:12px}
+.kp{display:flex;gap:12px;align-items:center}.kp i{font-size:26px;font-style:normal}
+.card{box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.sec{margin:18px 0 10px;font-size:15px}
+.tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px}
+.tb tr:hover td{background:var(--bg)}
+.av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:12px;font-weight:700;margin-right:8px}
+.tools input{max-width:320px;margin-bottom:12px}
+.cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cd{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--ac);border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.cdh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.cdh>div{flex:1}.cdh i,.fd i{font-style:normal;font-size:22px}
+small{color:var(--mu);font-size:11px}.cdh small,.fd small,.kc small{display:block}
+.meta{display:grid;gap:3px;font-size:12px}.meta em{font-style:normal;color:var(--mu);margin-right:6px}
+.prog{height:8px;border-radius:8px;background:var(--bd);overflow:hidden;margin:10px 0 4px}.prog span{display:block;height:100%;background:var(--ac)}
+.kan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.kcol{background:var(--bd);border-radius:12px;padding:10px}.kcol h4{margin:0 0 8px;font-size:13px}
+.kc{background:var(--card);border-radius:8px;padding:10px;margin-bottom:8px;border-left:3px solid var(--ac)}
+.fd{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:8px}.fd>div{flex:1}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.donut{width:120px;height:120px;border-radius:50%;margin:12px auto;display:grid;place-items:center;position:relative}
+.donut::after{content:"";position:absolute;inset:22px;background:var(--card);border-radius:50%}.donut span{position:relative;z-index:1;font-weight:700;font-size:20px}
+.lg{text-align:center}
+.qts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.qt{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:12px 8px;cursor:pointer;font:inherit;text-align:center}
+.qt:hover{border-color:var(--ac)}.qt i{display:block;font-style:normal;font-size:24px}
+.rcp{max-width:380px}.qr{width:56px;height:56px;margin:8px 0;background:repeating-conic-gradient(var(--tx) 0 25%,var(--card) 0 50%) 0 0/14px 14px}
+.nf summary{cursor:pointer;font-weight:600}.nf .row{margin-top:10px}
+.btn{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#000))}
+.yes{color:var(--pr);font-weight:700}
+.mx td:first-child,.mx th:first-child{position:sticky;left:0;background:var(--card)}
+#login{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:linear-gradient(135deg,#134d3a,#2a8a6a);padding:16px;overflow:auto}
+.lbox{background:var(--card);border-radius:16px;padding:24px;width:100%;max-width:420px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.lerr{color:var(--er);font-size:12px;margin-top:6px;min-height:16px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dmb{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:6px;cursor:pointer;font:inherit;font-size:12px;text-align:left}.dmb:hover{border-color:var(--pr)}
+.lob{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:4px 10px;margin-left:8px;cursor:pointer;font:inherit}
+.ud{position:relative}.ulist{display:none;position:static;margin:4px 0 0;z-index:60;background:var(--card);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-height:260px;overflow:auto;margin-top:8px}
+.ui{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);background:none;color:var(--tx);padding:8px 10px;cursor:pointer;font:inherit}.ui:hover{background:var(--pr2)}
+#home{position:fixed;inset:0;z-index:55;display:none;overflow:auto;background:linear-gradient(160deg,#0f3d2e,#1e6b52 55%,#3aa57f);color:#fff}
+.hb{max-width:960px;margin:0 auto;padding:18px}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hbtn{background:#fff;color:#14513e;border:0;border-radius:99px;padding:11px 26px;font:inherit;font-weight:700;cursor:pointer;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hhero{text-align:center;padding:44px 8px 28px}.hhero h1{font-size:34px;margin:8px 0}.hhero p{max-width:560px;margin:8px auto 22px;opacity:.92}
+.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.hf div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:16px;text-align:center}.hf i{display:block;font-style:normal;font-size:28px}.hf span{display:block;font-size:11px;opacity:.85}
+.hfoot{text-align:center;margin-top:28px;font-size:12px;opacity:.85}
+.lob2{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<header><span><b>ग्रामपंचायत सुनोदा</b> – Management System</span><span id="who"></span><select id="roleSel" hidden></select></header>
+<div class="app"><nav id="nav"></nav><main id="main"></main></div>
+<div id="toast"></div>
+<script>
+var ROLES={
+"Sarpanch":{mr:"सरपंच",work:"Village leadership and development: approves projects, certificates and budget, monitors reports.",m:[1,5,7,11,12,13,14,15,17,19,20]},
+"Upsarpanch":{mr:"उपसरपंच",work:"Supports the Sarpanch: follows up on complaints, schemes, projects and Gram Sabha.",m:[1,11,12,13,15,19]},
+"Gram Sevak":{mr:"ग्रामसेवक / ग्रामविकास अधिकारी",work:"Administrative work: full access to all modules, approvals, records, audit.",m:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]},
+"Member":{mr:"ग्रामपंचायत सदस्य",work:"Ward problems and development: raises complaints, projects and Gram Sabha points for their ward.",m:[1,2,11,12,13,15]},
+"Computer Operator":{mr:"संगणक ऑपरेटर",work:"Online registration and data entry: citizens, property, tax, certificates, payments, documents.",m:[2,3,4,5,6,7,8,10,16,18]},
+"Water Staff":{mr:"पाणीपुरवठा कर्मचारी",work:"Water management: water bills, water complaints, supply notices.",m:[8,11,17]},
+"Sanitation Staff":{mr:"स्वच्छता कर्मचारी",work:"Village cleanliness: garbage and drain complaints, cleaning drives, notices.",m:[11,13,17]},
+"Citizen":{mr:"नागरिक",work:"Apply for certificates and schemes, pay tax and water bill online, raise complaints, download receipts.",m:[4,5,7,8,11,12,16,18]}};
+var M={
+1:["Admin Dashboard","प्रशासन डॅशबोर्ड"],
+2:["Citizen Management","नागरिक नोंद",["ID","Name","Mobile","Ward","Status"],[["C101","Ramesh Patil","98XXXXXX01","1","Active"],["C102","Sunita Patil","98XXXXXX02","1","Active"]]],
+3:["Family Management","कुटुंब नोंद",["ID","Head of family","Members","Address","Status"],[["F01","Ramesh Patil","4","Ward 1, House 12","Active"],["F02","Ganesh Dhangar","3","Ward 2, House 27","Active"]]],
+4:["Birth & Death Registration","जन्म-मृत्यू नोंदणी",["Reg No","Name","Type","Date","Status"],[["B-101","Baby of Sunita","Birth","03-12-2026","Registered"],["D-014","Shankar Patil","Death","28-11-2026","Pending"]]],
+5:["Certificate Management","दाखले",["Cert No","Citizen","Type","Applied on","Status"],[["CT-045","Sunita Patil","Residence","05-12-2026","Pending"],["CT-044","Ramesh Patil","Birth","01-12-2026","Issued"]]],
+6:["Property Management","मालमत्ता",["ID","Owner","House No","Area (sq ft)","Status"],[["P201","Ramesh Patil","12","850","Active"],["P203","Shivaji Stores","5","400","Active"]]],
+7:["Tax Management","घरपट्टी / मालमत्ता कर",["Property","Owner","Amount (₹)","Pending (₹)","Status"],[["P201","Ramesh Patil","1785","0","Paid"],["P202","Ganesh Dhangar","1260","798","Partial"],["P203","Shivaji Stores","1880","1974","Unpaid"]]],
+8:["Water Bill Management","पाणीपट्टी",["Conn No","Name","Units","Amount (₹)","Status"],[["W301","Ramesh Patil","18","360","Paid"],["W302","Ganesh Dhangar","22","440","Unpaid"]]],
+9:["Employee Management","कर्मचारी व्यवस्थापन",["ID","Name","Post","Mobile","Status"],[["E01","Anil Kolhe","Computer Operator","97XXXXXX10","Active"],["E02","Raju Sonar","Water Staff","97XXXXXX11","Active"]]],
+10:["Attendance Management","उपस्थिती",["Emp ID","Name","Date","In time","Status"],[["E01","Anil Kolhe","09-12-2026","10:05","Present"],["E02","Raju Sonar","09-12-2026","-","Absent"]]],
+11:["Complaint Management","तक्रार निवारण",["ID","Citizen","Issue","Ward","Status"],[["CM-12","Ganesh Dhangar","No water supply","2","In progress"],["CM-11","Sunita Patil","Street light off","1","Resolved"],["CM-10","Shivaji Stores","Garbage not collected","1","Open"]]],
+12:["Government Scheme Management","सरकारी योजना",["ID","Citizen","Scheme","Applied on","Status"],[["S-21","Sunita Patil","PM Awas Yojana","02-12-2026","Pending"],["S-20","Ramesh Patil","Pension scheme","20-11-2026","Approved"]]],
+13:["Village Development Projects","विकासकामे",["ID","Project","Budget (₹)","Location","Status"],[["DP-1","Road repair","450000","Ward 2","In progress"],["DP-2","Drain construction","200000","Ward 1","Planned"]]],
+14:["Income & Expense","उत्पन्न व खर्च",["ID","Item","Type","Amount (₹)","Status"],[["T-501","House tax collection","Income","486500","Recorded"],["T-502","Street light repair","Expense","12000","Recorded"]]],
+15:["Gram Sabha Management","ग्रामसभा",["ID","Agenda","Date","Attendees","Status"],[["GS-3","Annual budget approval","15-12-2026","120","Scheduled"],["GS-2","Water scheme","26-01-2026","210","Done"]]],
+16:["Online Payment","ऑनलाइन पेमेंट",["Txn ID","Payer","Paid for","Amount (₹)","Status"],[["TX-881","Ganesh Dhangar","House tax","798","Paid"],["TX-880","Ramesh Patil","Water bill","360","Paid"]]],
+17:["Notification Management","सूचना",["ID","Message","Send to","Date","Status"],[["N-31","Tax due by 31 Dec","All owners","09-12-2026","Sent"],["N-32","Water supply off 10 AM-2 PM","Ward 2","10-12-2026","Scheduled"]]],
+18:["Document Management","कागदपत्रे",["ID","Document","Type","Owner","Status"],[["DOC-1","Ration card.pdf","Citizen ID","Ramesh Patil","Verified"],["DOC-2","7-12 extract.pdf","Property","Ganesh Dhangar","Pending"]]],
+19:["Reports & Analytics","अहवाल",["ID","Report","Period","Format","Status"],[["R-1","Tax defaulters list","FY 2026-27","Excel / PDF","Ready"],["R-2","Ward-wise collection","Nov 2026","PDF","Ready"],["R-3","Income vs expense","FY 2026-27","Excel","Ready"]]],
+20:["Role-Based Access Control","भूमिका व अधिकार"]};
+var data={};for(var k in M){if(M[k][3])data[k]=M[k][3].map(function(r){return r.slice()})}
+var role="Gram Sevak",cur=1,nav=document.getElementById("nav"),main=document.getElementById("main"),sel=document.getElementById("roleSel");
+for(var r in ROLES){var o=document.createElement("option");o.value=r;o.textContent=r+" – "+ROLES[r].mr;sel.appendChild(o)}
+sel.value=role;
+sel.onchange=function(){role=sel.value;cur=ROLES[role].m[0];draw()};
+function tag(s){var c=/^(Paid|Active|Registered|Issued|Approved|Resolved|Sent|Done|Present|Verified|Ready|Recorded)$/.test(s)?"ok":/^(Pending|Partial|In progress|Scheduled|Planned)$/.test(s)?"wa":"er";return '<span class="tag '+c+'">'+s+(TR[s]?' · '+TR[s]:'')+'</span>'}
+var TR={"ID":"ओळख क्र.","Name":"नाव","Mobile":"मोबाइल","Ward":"वॉर्ड","Status":"स्थिती","Head of family":"कुटुंबप्रमुख","Members":"सदस्य","Address":"पत्ता","Reg No":"नोंद क्र.","Type":"प्रकार","Date":"दिनांक","Cert No":"दाखला क्र.","Citizen":"नागरिक","Applied on":"अर्ज दिनांक","Owner":"मालक","House No":"घर क्र.","Area (sq ft)":"क्षेत्रफळ (चौ.फूट)","Property":"मालमत्ता","Amount (₹)":"रक्कम (₹)","Pending (₹)":"थकबाकी (₹)","Conn No":"नळजोडणी क्र.","Units":"युनिट","Post":"पद","Emp ID":"कर्मचारी क्र.","In time":"येण्याची वेळ","Issue":"समस्या","Scheme":"योजना","Project":"प्रकल्प","Budget (₹)":"अंदाजपत्रक (₹)","Location":"ठिकाण","Item":"बाब","Agenda":"विषय","Attendees":"उपस्थित","Txn ID":"व्यवहार क्र.","Payer":"भरणारा","Paid for":"कशासाठी","Message":"संदेश","Send to":"कोणाला","Document":"कागदपत्र","Report":"अहवाल","Period":"कालावधी","Format":"स्वरूप","Paid":"भरले","Unpaid":"न भरलेले","Active":"सक्रिय","Registered":"नोंदणीकृत","Issued":"दिले","Approved":"मंजूर","Resolved":"निराकरण","Sent":"पाठवले","Done":"पूर्ण","Present":"हजर","Absent":"गैरहजर","Verified":"पडताळले","Ready":"तयार","Recorded":"नोंदवले","Pending":"प्रलंबित","Partial":"अंशतः","In progress":"सुरू","Scheduled":"नियोजित","Planned":"नियोजित","Open":"खुली"};
+var WMR={"Sarpanch":"गावाचे नेतृत्व व विकास: प्रकल्प, दाखले व अंदाजपत्रक मंजूर करणे आणि अहवाल पाहणे.","Upsarpanch":"सरपंचांना सहकार्य: तक्रारी, योजना, विकासकामे व ग्रामसभेचा पाठपुरावा.","Gram Sevak":"प्रशासकीय कामकाज: सर्व मॉड्यूल्स, मंजुरी, नोंदी व ऑडिट.","Member":"प्रभागातील समस्या व विकास: तक्रारी, प्रकल्प व ग्रामसभेचे मुद्दे मांडणे.","Computer Operator":"ऑनलाइन नोंदणी व डेटा एन्ट्री: नागरिक, मालमत्ता, कर, दाखले, पेमेंट, कागदपत्रे.","Water Staff":"पाणी व्यवस्थापन: पाणीपट्टी, पाण्याच्या तक्रारी व पाणीपुरवठा सूचना.","Sanitation Staff":"गावाची स्वच्छता: कचरा व गटारांच्या तक्रारी, स्वच्छता मोहीम व सूचना.","Citizen":"दाखले व योजनांसाठी अर्ज, कर व पाणीपट्टी ऑनलाइन भरणे, तक्रार नोंदवणे, पावती डाउनलोड करणे."};
+function bi(s){return s+(TR[s]?'<span class="mr">'+TR[s]+'</span>':'')}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1800)}
+function draw(){
+ nav.innerHTML="";
+ ROLES[role].m.forEach(function(id){var b=document.createElement("button");b.innerHTML=id+". "+M[id][0]+'<span class="mr">'+M[id][1]+'</span>';b.className=id===cur?"on":"";b.onclick=function(){cur=id;draw()};nav.appendChild(b)});
+ var m=M[cur],h='<div class="role"><b>'+role+' ('+ROLES[role].mr+')</b><br>'+ROLES[role].work+'<span class="mr">'+WMR[role]+'</span></div><h2>'+cur+'. '+m[0]+'</h2><p class="sub">'+m[1]+'</p>';
+ if(cur===1){
+  h+='<div class="grid"><div class="card stat"><b>1,248</b><span>Citizens<span class="mr">नागरिक</span></span></div><div class="card stat"><b>412</b><span>Properties<span class="mr">मालमत्ता</span></span></div><div class="card stat"><b>₹4,86,500</b><span>Collected<span class="mr">वसूल रक्कम</span></span></div><div class="card stat"><b>₹1,92,300</b><span>Pending<span class="mr">थकबाकी</span></span></div><div class="card stat"><b>7</b><span>Open complaints<span class="mr">खुल्या तक्रारी</span></span></div></div><div class="card"><b>Monthly collection</b> <span class="mi">/ मासिक वसुली</span><br><br><div class="bars"><div style="height:40%"><small>Jul</small></div><div style="height:55%"><small>Aug</small></div><div style="height:35%"><small>Sep</small></div><div style="height:80%"><small>Oct</small></div><div style="height:65%"><small>Nov</small></div><div style="height:90%"><small>Dec</small></div></div></div>';
+ }else if(cur===20){
+  h+='<div class="card wrap"><table><tr><th>Module<span class="mr">मॉड्यूल</span></th>'+Object.keys(ROLES).map(function(r){return '<th>'+r+'<span class="mr">'+ROLES[r].mr+'</span></th>'}).join("")+'</tr>';
+  for(var id=1;id<=20;id++){h+='<tr><td>'+id+'. '+M[id][0]+'<span class="mr">'+M[id][1]+'</span></td>'+Object.keys(ROLES).map(function(r){return '<td>'+(ROLES[r].m.indexOf(id)>-1?"✓":"")+'</td>'}).join("")+'</tr>'}
+  h+='</table></div><p class="sub">Backend: JWT token carries the role; FastAPI dependency checks the role on every endpoint.</p>';
+ }else{
+  var cols=m[2],f=cols.slice(1,-1);
+  h+='<div class="card"><div class="row">'+f.map(function(c,i){return '<div><label>'+bi(c)+'</label><input id="f'+i+'"></div>'}).join("")+'<div><button class="btn" id="add">Add / Apply<span class="mr" style="color:#fff">नोंद करा / अर्ज करा</span></button></div></div></div>';
+  h+='<div class="card wrap"><table><tr>'+cols.map(function(c){return '<th>'+bi(c)+'</th>'}).join("")+'</tr>'+data[cur].map(function(r){return '<tr>'+r.map(function(c,i){return '<td>'+(i===r.length-1?tag(c):c)+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>';
+ }
+ main.innerHTML=h;
+ var add=document.getElementById("add");
+ if(add)add.onclick=function(){var f=M[cur][2].slice(1,-1),row=[M[cur][2][0].slice(0,2).toUpperCase()+"-"+(100+data[cur].length)];f.forEach(function(c,i){row.push(document.getElementById("f"+i).value||"-")});row.push("Pending");row.mine=1;data[cur].unshift(row);draw();toast("Saved (demo) / जतन केले")}
+}
+var ICON={1:"📊",2:"👥",3:"🏠",4:"👶",5:"📜",6:"🏘️",7:"💰",8:"🚰",9:"🧑‍💼",10:"🗓️",11:"📣",12:"🏛️",13:"🚧",14:"📈",15:"🤝",16:"💳",17:"🔔",18:"📁",19:"📑",20:"🔐"};
+var HUE={1:215,2:175,3:25,4:330,5:260,6:35,7:145,8:200,9:280,10:190,11:5,12:230,13:20,14:155,15:300,16:250,17:45,18:210,19:240,20:340};
+var CARDS={3:1,12:1,13:1,15:1,18:1,19:1},AV={2:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,16:1};
+var OKR=/^(Paid|Active|Registered|Issued|Approved|Resolved|Sent|Done|Present|Verified|Ready|Recorded)$/,WAR=/^(Pending|Partial|In progress|Scheduled|Planned)$/;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fm(c,v){return /₹/.test(c)&&v!==""&&!isNaN(v)?"₹"+Number(v).toLocaleString("en-IN"):esc(v)}
+function inr(n){return "₹"+n.toLocaleString("en-IN")}
+function st(en,mr,n){return '<div class="st"><b>'+n+'</b><span>'+en+'<span class="mr">'+mr+'</span></span></div>'}
+function kp(i,en,mr,n){return '<div class="st kp"><i>'+i+'</i><div><b>'+n+'</b><span>'+en+'<span class="mr">'+mr+'</span></span></div></div>'}
+function donut(stops,txt){return '<div class="donut" style="background:conic-gradient('+stops+')"><span>'+txt+'</span></div>'}
+function dash(){
+ var c=[0,0,0];data[11].forEach(function(r){var s=r[4];if(s==="Resolved")c[0]++;else if(s==="In progress")c[1]++;else c[2]++});
+ var t=c[0]+c[1]+c[2],a=c[0]/t*100,b=a+c[1]/t*100;
+ var o='<div class="grid4">'+kp("👥","Citizens","नागरिक",DASH.citizens)+kp("🏘️","Properties","मालमत्ता",DASH.properties)+kp("💰","Collected","वसूल",DASH.collected)+kp("⏳","Pending","थकबाकी",DASH.pending)+'</div>';
+ o+='<div class="two"><div class="card"><b>Monthly collection</b> <span class="mi">/ मासिक वसुली</span><br><br><div class="bars"><div style="height:40%"><small>Jul</small></div><div style="height:55%"><small>Aug</small></div><div style="height:35%"><small>Sep</small></div><div style="height:80%"><small>Oct</small></div><div style="height:65%"><small>Nov</small></div><div style="height:90%"><small>Dec</small></div></div></div>';
+ o+='<div class="card"><b>Complaints</b> <span class="mi">/ तक्रारी</span>'+donut("var(--pr) 0 "+a+"%,var(--wa) "+a+"% "+b+"%,var(--er) "+b+"% 100%",t)+'<div class="lg">'+tag("Resolved")+" "+tag("In progress")+" "+tag("Open")+'</div></div></div>';
+ o+='<h3 class="sec">Quick access <span class="mi">/ जलद प्रवेश</span></h3><div class="qts">'+ROLES[role].m.filter(function(i){return i>1}).map(function(i){return '<button class="qt" data-go="'+i+'"><i>'+ICON[i]+'</i>'+M[i][0]+'<span class="mr">'+M[i][1]+'</span></button>'}).join("")+'</div>';
+ var A=[["🧾","Receipt GP/2026-27/0158 generated: Ganesh Dhangar paid ₹798","पावती तयार: गणेश धांगर यांनी ₹798 भरले"],["📣","New complaint CM-12: no water supply, Ward 2","नवीन तक्रार: वॉर्ड 2 मध्ये पाणी नाही"],["📜","Certificate CT-045 awaiting approval","दाखला मंजुरीच्या प्रतीक्षेत"],["🤝","Gram Sabha scheduled on 15-12-2026","ग्रामसभा 15-12-2026 रोजी"]];
+ return o+'<h3 class="sec">Recent activity <span class="mi">/ अलीकडील घडामोडी</span></h3>'+A.map(function(x){return '<div class="fd"><i>'+x[0]+'</i><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>'}).join("");
+}
+function mx(){
+ var ks=Object.keys(ROLES),o='<div class="card wrap mx"><table><tr><th>Module<span class="mr">मॉड्यूल</span></th>'+ks.map(function(r){return '<th>'+r+'<span class="mr">'+ROLES[r].mr+'</span></th>'}).join("")+'</tr>';
+ for(var i=1;i<=20;i++)o+='<tr><td>'+ICON[i]+" "+i+". "+M[i][0]+'<span class="mr">'+M[i][1]+'</span></td>'+ks.map(function(r){return '<td>'+(ROLES[r].m.indexOf(i)>-1?'<span class="yes">✓</span>':"")+'</td>'}).join("")+'</tr>';
+ return o+'</table></div><p class="sub">Backend: the JWT token carries the role; a FastAPI dependency checks the role on every endpoint.</p>';
+}
+function extra(id,rows){
+ var t=0,p=0,i=0,e=0,pr=0,pc,r;
+ if(id===7){rows.forEach(function(r){t+=+r[2]||0;p+=+r[3]||0});pc=t?Math.round((t-p)/t*100):0;return '<div class="card"><b>Tax collection / कर वसुली:</b> '+inr(t-p)+' of '+inr(t)+' ('+pc+'%)<div class="prog"><span style="width:'+pc+'%"></span></div></div>'}
+ if(id===14){rows.forEach(function(r){if(r[2]==="Income")i+=+r[3]||0;else e+=+r[3]||0});pc=i+e?Math.round(i/(i+e)*100):0;return '<div class="card"><b>Income</b> '+inr(i)+' · <b>Expense</b> '+inr(e)+' · <b>Balance / शिल्लक</b> '+inr(i-e)+'<div class="prog"><span style="width:'+pc+'%"></span></div></div>'}
+ if(id===10){rows.forEach(function(r){if(r[4]==="Present")pr++});pc=Math.round(pr/rows.length*100);return '<div class="card"><b>Today attendance / आजची उपस्थिती</b>'+donut("var(--pr) 0 "+pc+"%,var(--er) "+pc+"% 100%",pc+"%")+'</div>'}
+ if(id===16){r=rows[0];return '<div class="card rcp"><b>🧾 Latest receipt / ताजी पावती</b><hr><div>Receipt No: GP/2026-27/'+esc(r[0])+'</div><div>Payer / भरणारा: '+esc(r[1])+'</div><div>For / कशासाठी: '+esc(r[2])+'</div><div><b>Amount: '+fm("₹",r[3])+'</b> (Online / UPI)</div><div class="qr"></div><button class="btn" data-rc="'+esc(r[0])+'">⬇ Download PDF</button></div>'}
+ return "";
+}
+function lst(){
+ var q=(document.getElementById("q").value||"").toLowerCase(),cols=M[cur][2],o="";
+ var rows=vis(cur).filter(function(r){return r.join(" ").toLowerCase().indexOf(q)>-1});
+ if(!rows.length)o='<div class="card">No records / नोंद नाही</div>';
+ else if(cur===11){
+  o='<div class="kan">'+["Open","In progress","Resolved"].map(function(s){
+   var it=rows.filter(function(r){var x=r[4];return x===s||(s==="Open"&&x!=="In progress"&&x!=="Resolved")});
+   return '<div class="kcol"><h4>'+bi(s)+' ('+it.length+')</h4>'+it.map(function(r){return '<div class="kc"><b>'+esc(r[2])+'</b><small>'+esc(r[0])+' · '+esc(r[1])+' · Ward '+esc(r[3])+'</small></div>'}).join("")+'</div>'}).join("")+'</div>';
+ }else if(cur===17){
+  o=rows.map(function(r){return '<div class="fd"><i>🔔</i><div><b>'+esc(r[1])+'</b><small>To / कोणाला: '+esc(r[2])+' · '+esc(r[3])+'</small></div>'+tag(r[4])+'</div>'}).join("");
+ }else if(CARDS[cur]){
+  o='<div class="cds">'+rows.map(function(r){
+   var s=r[r.length-1],pg=cur===13?'<div class="prog"><span style="width:'+(s==="Done"?100:s==="In progress"?60:s==="Planned"?15:5)+'%"></span></div>':"";
+   return '<div class="cd"><div class="cdh"><i>'+ICON[cur]+'</i><div><b>'+esc(r[1])+'</b><small>'+esc(r[0])+'</small></div>'+tag(s)+'</div><div class="meta">'+cols.slice(2,-1).map(function(c,j){return '<span><em>'+c+'</em>'+fm(c,r[j+2])+'</span>'}).join("")+'</div>'+pg+(cur===19?'<br><button class="btn" data-t="Downloaded (demo) / डाउनलोड झाले">⬇ Download / डाउनलोड</button>':"")+'</div>'}).join("")+'</div>';
+ }else{
+  o='<div class="card wrap tb"><table><tr>'+cols.map(function(c){return '<th>'+bi(c)+'</th>'}).join("")+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td>'+(i===r.length-1?tag(c):i===1&&AV[cur]?'<span class="av">'+esc(String(c).charAt(0))+'</span>'+fm(cols[i],c):i===0?'<b>'+fm(cols[i],c)+'</b>':fm(cols[i],c))+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>';
+ }
+ document.getElementById("list").innerHTML=o;
+}
+function draw(){
+ nav.innerHTML="";
+ ROLES[role].m.forEach(function(id){var b=document.createElement("button");b.className=id===cur?"on":"";b.innerHTML='<i>'+ICON[id]+'</i><span>'+(ROLES[role].m.indexOf(id)+1)+". "+M[id][0]+'<span class="mr">'+M[id][1]+'</span></span>';b.onclick=function(){cur=id;draw();scrollTo(0,0)};nav.appendChild(b)});
+ if(ROLES[role].m.indexOf(cur)<0)cur=ROLES[role].m[0];var m=M[cur],h;
+ main.style.setProperty("--ac","hsl("+HUE[cur]+" 55% 38%)");
+ h='<div class="hero"><div class="ic">'+ICON[cur]+'</div><div><h2>'+(ROLES[role].m.indexOf(cur)+1)+". "+m[0]+'</h2><div>'+m[1]+'</div></div></div><div class="rolebar"><b>'+role+'</b> · '+ROLES[role].mr+'<span class="mr">'+ROLES[role].work+'</span><span class="mr">'+WMR[role]+'</span></div>';
+ if(cur===1)h+=dash();
+ else if(cur===20)h+=mx();
+ else{
+  var cols=m[2],rows=vis(cur),ok=0,wa=0,er=0,f=cols.slice(1,-1);
+  rows.forEach(function(r){var s=r[r.length-1];if(OKR.test(s))ok++;else if(WAR.test(s))wa++;else er++});
+  h+='<div class="grid4">'+st("Total","एकूण",rows.length)+st("Completed","पूर्ण",ok)+st("In process","प्रक्रियेत",wa)+st("Attention","लक्ष द्यावे",er)+'</div>'+extra(cur,rows);
+  h+=!canW(cur)?'<div class="rolebar">👁 View only / फक्त पाहण्यासाठी</div>':'<details class="card nf" open><summary>➕ New entry / नवीन नोंद</summary><div class="row">'+f.map(function(c,i){return '<div><label>'+bi(c)+'</label><input id="f'+i+'"></div>'}).join("")+'<div><button class="btn" id="add">Add / Apply<span class="mr" style="color:#fff">नोंद करा / अर्ज करा</span></button></div></div></details>';
+  h+='<div class="tools"><input id="q" placeholder="🔍 Search / शोधा"></div><div id="list"></div>';
+ }
+ main.innerHTML=h;
+ if(cur!==1&&cur!==20){
+  document.getElementById("q").oninput=lst;lst();
+  if(document.getElementById("add"))document.getElementById("add").onclick=async function(){var body={};FIELDS[cur].forEach(function(k,i){body[k]=document.getElementById("f"+i).value||""});try{await api("/api/modules/"+cur,{method:"POST",body:JSON.stringify(body)});await loadMod(cur);draw();toast("Saved / जतन केले")}catch(e){toast(e.message)}};
+ }
+}
+main.onclick=function(ev){var e=ev.target.closest("[data-go],[data-t],[data-rc]");if(!e)return;if(e.dataset.go){cur=+e.dataset.go;draw();scrollTo(0,0)}else if(e.dataset.rc)openReceipt(e.dataset.rc);else toast(e.dataset.t)};
+var USERS={sarpanch:["sarpanch@123","Sarpanch"],upsarpanch:["upsarpanch@123","Upsarpanch"],gramsevak:["gramsevak@123","Gram Sevak"],member:["member@123","Member"],operator:["operator@123","Computer Operator"],water:["water@123","Water Staff"],sanitation:["sanitation@123","Sanitation Staff"],citizen:["citizen@123","Citizen"]};
+var RO={"Sarpanch":[1,7,14,19,20],"Upsarpanch":[1,13,15,19],"Member":[1,2,13,15],"Gram Sevak":[1,19,20]};
+function canW(id){return (RO[role]||[]).indexOf(id)<0}
+function own(r){return r.mine||/Ramesh Patil/.test(r.join(" "))}
+function vis(id){return data[id]||[]}
+var hdr=document.querySelector("header"),appEl=document.querySelector(".app"),who=document.getElementById("who");
+document.body.insertAdjacentHTML("beforeend",'<div id="login"><div class="lbox"><div style="text-align:center;font-size:40px">🏛️</div><h2 style="text-align:center">ग्रामपंचायत सुनोदा</h2><p class="sub" style="text-align:center">Gram Panchayat Management System<br>Login / लॉगिन</p><label>Username / वापरकर्तानाव</label><select id="lu"></select><label style="margin-top:8px">Password / पासवर्ड</label><input id="lp" type="password"><div id="le" class="lerr"></div><button class="btn" id="lb" style="width:100%;margin-top:12px">Login / लॉगिन</button><p class="sub" style="margin-top:14px">Demo: click the username box and choose a user. / डेमो: वापरकर्तानाव बॉक्सवर क्लिक करून वापरकर्ता निवडा.</p></div></div>');
+var lg=document.getElementById("login");
+var lu=document.getElementById("lu");
+lu.innerHTML='<option value="">Click to choose user / वापरकर्ता निवडा</option>'+Object.keys(USERS).map(function(u){return '<option value="'+u+'">'+USERS[u][1]+' – '+ROLES[USERS[u][1]].mr+' ('+u+')</option>'}).join("");
+lu.onchange=function(){var x=USERS[lu.value];document.getElementById("lp").value=x?x[0]:"";document.getElementById("le").textContent=""};
+function showLogin(){role=null;lg.style.display="grid";hdr.style.display="none";appEl.style.display="none";document.getElementById("lu").value="";document.getElementById("lp").value="";document.getElementById("le").textContent=""}
+var TOKEN=null,FIELDS={},DASH={citizens:"-",properties:"-",collected:"-",pending:"-"};
+async function api(path,opt){
+ opt=opt||{};opt.headers=Object.assign({"Content-Type":"application/json"},TOKEN?{Authorization:"Bearer "+TOKEN}:{});
+ var r=await fetch(path,opt),j={};try{j=await r.json()}catch(e){}
+ if(!r.ok)throw new Error(j.detail||("Error "+r.status));return j}
+async function loadMod(id){
+ var j=await api("/api/modules/"+id);FIELDS[id]=j.fields;
+ data[id]=j.rows.map(function(r){return [r.code].concat(j.fields.map(function(k){return r[k]})).concat([r.status])})}
+async function openReceipt(code){
+ try{var r=await fetch("/api/payments/"+code+"/receipt",{headers:{Authorization:"Bearer "+TOKEN}});if(!r.ok)throw new Error("Receipt error "+r.status);
+  window.open(URL.createObjectURL(await r.blob()))}catch(e){toast(e.message)}}
+async function doLogin(){
+ var u=(document.getElementById("lu").value||"").trim().toLowerCase(),p=document.getElementById("lp").value,le=document.getElementById("le");
+ try{
+  var j=await api("/api/auth/login",{method:"POST",body:JSON.stringify({username:u,password:p})});
+  TOKEN=j.token;role=j.role;
+  await Promise.all(ROLES[role].m.filter(function(i){return i>1&&i<20}).map(loadMod));
+  if(ROLES[role].m.indexOf(1)>-1){var d=await api("/api/dashboard");DASH={citizens:d.citizens.toLocaleString("en-IN"),properties:d.properties.toLocaleString("en-IN"),collected:"₹"+d.collected.toLocaleString("en-IN"),pending:"₹"+d.pending.toLocaleString("en-IN")}}
+  cur=ROLES[role].m[0];lg.style.display="none";hdr.style.display="";appEl.style.display="";
+  who.innerHTML='👤 <b>'+role+'</b> <span class="mi">/ '+ROLES[role].mr+'</span> <button class="lob" id="lo">Logout / बाहेर पडा</button>';
+  document.getElementById("lo").onclick=showHome;draw();scrollTo(0,0);toast("Welcome / स्वागत");
+ }catch(e){le.textContent=e.message+" / त्रुटी"}
+}
+document.getElementById("lb").onclick=doLogin;
+["lu","lp"].forEach(function(i){document.getElementById(i).onkeydown=function(e){if(e.key==="Enter")doLogin()}});
+document.body.insertAdjacentHTML("beforeend",'<div id="home"><div class="hb"><div class="htop"><b>🏛️ ग्रामपंचायत सुनोदा</b><button class="hbtn" id="hl">Login / लॉगिन</button></div><div class="hhero"><div style="font-size:56px">🏛️</div><h1>ग्रामपंचायत सुनोदा</h1><h2 style="margin:0;font-weight:500">Gram Panchayat Management System</h2><p>Tax collection, certificates, complaints, schemes and village services in one place.<br>कर वसुली, दाखले, तक्रारी, योजना आणि गावाच्या सेवा एकाच ठिकाणी.</p><button class="hbtn" id="hl2">🔐 Login / लॉगिन</button></div><div class="hf"><div><i>💰</i>Tax and Receipts<span>कर व पावती</span></div><div><i>📜</i>Certificates<span>दाखले</span></div><div><i>📣</i>Complaints<span>तक्रारी</span></div><div><i>🏛️</i>Govt Schemes<span>सरकारी योजना</span></div><div><i>🚰</i>Water Bill<span>पाणीपट्टी</span></div><div><i>📑</i>Reports<span>अहवाल</span></div></div><div class="hfoot">Taluka Raver, Dist. Jalgaon · ता. रावेर, जि. जळगाव</div></div></div>');
+var hm=document.getElementById("home");
+function showHome(){TOKEN=null;role=null;hm.style.display="block";lg.style.display="none";hdr.style.display="none";appEl.style.display="none"}
+function goLogin(){hm.style.display="none";showLogin()}
+document.getElementById("hl").onclick=goLogin;document.getElementById("hl2").onclick=goLogin;
+lg.querySelector(".lbox").insertAdjacentHTML("beforeend",'<p style="text-align:center;margin:10px 0 0"><button type="button" class="lob2" id="bk">← Home / मुख्यपृष्ठ</button></p>');
+document.getElementById("bk").onclick=showHome;
+showHome();
+
+</script>
+</body>
+</html>
