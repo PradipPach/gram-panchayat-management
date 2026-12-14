@@ -20,7 +20,7 @@ sees and does only the work of their own role. The screens show English with Mar
 | Frontend (screens) | HTML, CSS, JavaScript (`fetch` API calls) |
 | Backend / REST API | Python 3 with FastAPI |
 | Database | MySQL 8 (SQLAlchemy is used to talk to it) |
-| Login security | JWT token + bcrypt password hashing |
+| Login security | JWT token + bcrypt password hashing + API rate limits |
 | PDF receipt | ReportLab |
 | Testing | pytest |
 
@@ -126,7 +126,7 @@ On the first start the tables are created and sample data is added. Keep this wi
 - Screens: **http://localhost:8000**
 - API documentation (test every endpoint): **http://localhost:8000/docs**
 
-Click **Login**, choose a user in the username box, and click the **Login** button.
+Enter a demo username and password in the login form on the front page, then click **Login**.
 
 ## 6. Demo users (username / password)
 | Role | Username | Password |
@@ -140,8 +140,7 @@ Click **Login**, choose a user in the username box, and click the **Login** butt
 | Sanitation Staff | sanitation | sanitation@123 |
 | Citizen | citizen | citizen@123 |
 
-For the demo, the login page fills the password when you choose a user. Before real use, remove this from
-`frontend/index.html` and change all passwords and the `SECRET_KEY`.
+Before real use, remove the demo credentials from `frontend/index.html` and change all passwords and the `SECRET_KEY`.
 
 ## 7. Run the tests
 Tests use a temporary SQLite file, so MySQL is not needed:
@@ -156,6 +155,9 @@ Expected result: `6 passed`.
 2. The screen sends `Authorization: Bearer <token>` with every request.
 3. `deps.allow()` checks the role on every endpoint. No access = 403. A view-only module = 403 on add, edit, delete.
 4. A Citizen gets only records with their own name or created by them.
+5. API requests are limited per client IP: login is capped at 10 requests/minute, other auth calls at 60/minute, and reads/writes at 120/60 requests per minute respectively. Exceeding a limit returns HTTP 429 with `Retry-After`.
+
+The limiter is in-memory and per server process. For multi-worker or multi-instance production deployments, use a shared store such as Redis and configure trusted proxy addresses; this app deliberately ignores untrusted forwarding headers.
 
 ### API list
 | Area | Endpoint |

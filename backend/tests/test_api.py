@@ -26,6 +26,19 @@ def test_login_and_no_token(c):
     assert c.post("/api/auth/login", json={"username": "gramsevak", "password": "gramsevak@123"}).json()["modules"] == list(range(1, 21))
 
 
+def test_login_rate_limit():
+    with TestClient(app, client=("198.51.100.23", 50000)) as limited:
+        for _ in range(10):
+            assert limited.post(
+                "/api/auth/login", json={"username": "sarpanch", "password": "bad"}
+            ).status_code == 401
+        response = limited.post(
+            "/api/auth/login", json={"username": "sarpanch", "password": "bad"}
+        )
+        assert response.status_code == 429
+        assert int(response.headers["Retry-After"]) > 0
+
+
 def test_role_access(c):
     water = token(c, "water", "water@123")
     assert c.get("/api/modules/2", headers=water).status_code == 403      # not allowed
